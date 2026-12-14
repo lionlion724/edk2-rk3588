@@ -15,12 +15,7 @@ PowerResource (PGPU, 0, 0)
     // No-op for now
   }
 
-/**  Method (_OFF, 0, NotSerialized)
-*  {
-*    // TODO: disable clocks/domains for GPU
-*    // No-op for now
-*  }
-*}
+}
 **/
 //
 // Description: Mali G610 GPU
