@@ -7,25 +7,6 @@
  **/
 #include "AcpiTables.h"
 
-//
-// Stub Power Resource for GPU domain. This lets Windows transition the device
-// between D0/D3 while firmware currently performs no actual gating.
-// Replace _ON/_OFF bodies later with real clock/reset/power-domain control.
-//
-// PowerResource (PGPU, 0, 0)
-// {
-//  Method (_ON, 0, NotSerialized)
-//  {
-    // TODO: enable clocks/domains for GPU
-    // No-op for now
-//  }
-
-//  Method (_OFF, 0, NotSerialized)
-//  {
-    // TODO: disable clocks/domains for GPU
-    // No-op for now
-// }
-//}
 
 //
 // Description: Mali G610 GPU
