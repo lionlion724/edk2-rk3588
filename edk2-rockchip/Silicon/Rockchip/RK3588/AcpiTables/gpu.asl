@@ -16,7 +16,7 @@ PowerResource (PGPU, 0, 0)
   }
 
 }
-**/
+
 //
 // Description: Mali G610 GPU
 //
