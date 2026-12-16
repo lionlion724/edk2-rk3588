@@ -40,6 +40,7 @@
 #include "UsbDpPhy.h"
 #include "DebugSerialPort.h"
 #include "Display.h"
+#include "Gpu.h"
 
 extern UINT8  RK3588DxeHiiBin[];
 extern UINT8  RK3588DxeStrings[];
@@ -426,7 +427,12 @@ RK3588NotifyReadyToBoot (
   DEBUG ((DEBUG_INFO, "%a: called. Configure CPU voltages once.\n", __FUNCTION__));
 
   ApplyCpuVoltageVariables ();
+  
+  if (FixedPcdGetBool (PcdGpuPowerOnAtBoot)) {
+    GpuPowerOn ();
+  }
 
+  
   gBS->CloseEvent (Event);
 }
 
