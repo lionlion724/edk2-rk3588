@@ -1061,7 +1061,7 @@ DwHdmiQpConnectorEnable (
   //
   DwHdmiQpAudioNoteLink (Hdmi, DisplayState, Status);
 
-  return Status
+  return Status;
 }
 
 EFI_STATUS
