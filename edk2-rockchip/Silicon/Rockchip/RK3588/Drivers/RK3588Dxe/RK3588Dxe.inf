@@ -128,6 +128,8 @@
   gRK3588TokenSpaceGuid.PcdI2S0Supported
   gRK3588TokenSpaceGuid.PcdI2S1Supported
 
+  gRK3588TokenSpaceGuid.PcdGpuPowerOnAtBoot
+
   gRK3588TokenSpaceGuid.PcdDisplayConnectors
   gRK3588TokenSpaceGuid.PcdDisplayConnectorsMask
   gRK3588TokenSpaceGuid.PcdDisplayModePresetDefault
