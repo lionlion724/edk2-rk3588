@@ -26,6 +26,7 @@
   UsbDpPhy.c
   DebugSerialPort.c
   Display.c
+  Gpu.c
 
 [Packages]
   ArmPkg/ArmPkg.dec
