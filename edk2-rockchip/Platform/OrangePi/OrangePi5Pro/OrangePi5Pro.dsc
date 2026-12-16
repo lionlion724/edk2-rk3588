@@ -108,6 +108,11 @@
   gRK3588TokenSpaceGuid.PcdI2S1Supported|TRUE
 
   #
+  # Leave PD_GPU on and the GPU clocked for the OS (ACPI device GPU0)
+  #
+  gRK3588TokenSpaceGuid.PcdGpuPowerOnAtBoot|TRUE
+
+  #
   # On-Board fan output
   #
   gRK3588TokenSpaceGuid.PcdHasOnBoardFanOutput|TRUE
