@@ -301,10 +301,6 @@ RK3588InitPeripherals (
   RK3588SetupAudio ();
 
   Rk806Configure ();
-
-  // Write 0x00010000 to 0xFD8D814C (PMU_PWR_GATE_SFTCON0) to startup GPU
-  MmioWrite32 (0xFD8D814C, 0x00010000);
-
   
   return EFI_SUCCESS;
 }
