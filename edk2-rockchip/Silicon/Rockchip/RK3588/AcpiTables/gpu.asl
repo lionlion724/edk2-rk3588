@@ -1,79 +1,47 @@
 /** @file
  *
- *  Copyright (c) 2023, Justin Miller <justin.miller@reactos.org>
+ *  Mali-G610 (Valhall CSF) GPU.
+ *
+ *  From the gpu@fb000000 node of mainline
+ *  arch/arm64/boot/dts/rockchip/rk3588-base.dtsi:
+ *    reg = <0x0 0xfb000000 0x0 0x200000>
+ *    interrupts = GIC_SPI 92, 93, 94 (IRQ_TYPE_LEVEL_HIGH)
+ *    interrupt-names = "job", "mmu", "gpu"
+ *    compatible = "rockchip,rk3588-mali", "arm,mali-valhall-csf"
+ *  GSIV = SPI + 32. No dma-coherent property, so _CCA is 0.
+ *
+ *  PD_GPU and the GPU clocks are left on by RK3588Dxe when
+ *  PcdGpuPowerOnAtBoot is set; this device has no power methods.
+ *  The core clock is SCMI clock 5 (SCMI_CLK_GPU), see Scmi.asl.
+ *
+ *  Copyright (c) 2026, Ga Hing Woo <gahing@gahingwoo.com>
  *
  *  SPDX-License-Identifier: BSD-2-Clause-Patent
  *
  **/
+
 #include "AcpiTables.h"
 
-//
-// Stub Power Resource for GPU domain. This lets Windows transition the device
-// between D0/D3 while firmware currently performs no actual gating.
-// Replace _ON/_OFF bodies later with real clock/reset/power-domain control.
-//
-
-/*
-PowerResource (PGPU, 0, 0)
-{
-  Method (_ON, 0, NotSerialized)
-  {
-    // TODO: enable clocks/domains for GPU
-    // No-op for now
-  }
-
-  Method (_OFF, 0, NotSerialized)
-  {
-    // TODO: disable clocks/domains for GPU
-    // No-op for now
-  }
-}
-*/
-
-//
-// Description: Mali G610 GPU
-//
-Device (GPU0)
-{
-  Name (_HID, "ARMH5655")
-  Name (_CID, 0)
+Device (GPU0) {
+  Name (_HID, "RKCP7410")
   Name (_UID, 0)
+  Name (_CCA, 0)
+  Name (_STA, 0xF)
 
-  Method (_STA)
-  {
-    Return (0xF)
+  Method (_CRS, 0x0, Serialized) {
+    Name (RBUF, ResourceTemplate () {
+      Memory32Fixed (ReadWrite, 0xfb000000, 0x200000)
+      Interrupt (ResourceConsumer, Level, ActiveHigh, Exclusive) { 124 }  // job
+      Interrupt (ResourceConsumer, Level, ActiveHigh, Exclusive) { 125 }  // mmu
+      Interrupt (ResourceConsumer, Level, ActiveHigh, Exclusive) { 126 }  // gpu
+    })
+    Return (RBUF)
   }
 
-  // Legacy compatibility bookkeeping only. These methods do not control or
-  // observe RK3588 clocks, resets, voltage, or a hardware power domain. The
-  // experimental combined PDO intentionally omits this synthetic contract.
-  Name (PSTS, Zero) // 0 => D0, 3 => D3
-
-  // Power resources required for D0 and D3
-//  Name (_PR0, Package () { PGPU })
-//  Name (_PR3, Package () { })
-
-  // Legacy-only requested-state tracking (not proof of hardware state).
-  Method (_PS0, 0, NotSerialized)
-  {
-    Store (Zero, PSTS)
-  }
-
-  Method (_PS3, 0, NotSerialized)
-  {
-    Store (3, PSTS)
-  }
-
-  Method (_PSC, 0, NotSerialized)
-  {
-    Return (PSTS)
-  }
-
-  Name (_CRS, ResourceTemplate () {
-    MEMORY32FIXED( ReadWrite, 0xfb000000, 0x200000, ) // regs (per DT: size 0x200000)
-    // GPU interrupts from DTS: job=92, mmu=93, gpu=94 => GSIV 124,125,126
-    Interrupt(ResourceConsumer, Level, ActiveHigh, Shared) { 124 }
-    Interrupt(ResourceConsumer, Level, ActiveHigh, Shared) { 125 }
-    Interrupt(ResourceConsumer, Level, ActiveHigh, Shared) { 126 }
+  Name (_DSD, Package () {
+    ToUUID ("daffd814-6eba-4d8c-8a91-bc9bbf4aa301"),
+    Package () {
+      Package () { "interrupt-names", Package () { "job", "mmu", "gpu" } },
+    }
   })
-}//GPU0
+}
