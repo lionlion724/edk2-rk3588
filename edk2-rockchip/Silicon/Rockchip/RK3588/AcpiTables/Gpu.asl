@@ -23,7 +23,7 @@
 #include "AcpiTables.h"
 
 Device (GPU0) {
-  Name (_HID, "RKCP7410")
+  Name (_HID, "WMLI0001")
   Name (_UID, 0)
   Name (_CCA, 0)
   Name (_STA, 0xF)
