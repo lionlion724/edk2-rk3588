@@ -121,7 +121,7 @@
   #
   # Display support flags and default values
   #
-  gRK3588TokenSpaceGuid.PcdDisplayForceOutputDefault|FALSE
+  gRK3588TokenSpaceGuid.PcdDisplayForceOutputDefault|TRUE
   gRK3588TokenSpaceGuid.PcdDisplayConnectors|{CODE({
     VOP_OUTPUT_IF_HDMI0,
     VOP_OUTPUT_IF_DP0
