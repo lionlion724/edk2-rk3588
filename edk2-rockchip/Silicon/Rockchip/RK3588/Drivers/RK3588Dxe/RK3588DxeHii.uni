@@ -87,6 +87,9 @@
 #string STR_DISPLAY_FORCE_OUTPUT_HELP                      #language en-US "Enable or disable the display output even when none is connected.\n\n"
                                                                            "If the serial console is used instead, this option can be disabled to allow OSes to prefer it when possible."
 
+#string STR_DISPLAY_GOP_ENABLED_PROMPT                     #language en-US "UEFI GOP"
+#string STR_DISPLAY_GOP_ENABLED_HELP                       #language en-US "Enable firmware display output through the UEFI Graphics Output Protocol. Disable this to leave display initialization to a native operating system driver; firmware graphical output will be unavailable."
+
 #string STR_DISPLAY_DUPLICATE_OUTPUT_PROMPT                #language en-US "Duplicate Primary Display"
 #string STR_DISPLAY_DUPLICATE_OUTPUT_HELP                  #language en-US "Enable or disable duplication of the primary display output on other connected displays.\n"
                                                                            "Note that this will use the same mode/resolution everywhere, even if it is not supported by the other displays."

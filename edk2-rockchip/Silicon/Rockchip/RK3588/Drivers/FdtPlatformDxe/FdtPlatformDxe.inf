@@ -57,6 +57,7 @@
   gRK3588TokenSpaceGuid.PcdConfigTableMode
   gRK3588TokenSpaceGuid.PcdFdtCompatMode
   gRK3588TokenSpaceGuid.PcdFdtForceGop
+  gRK3588TokenSpaceGuid.PcdUefiGopEnabled
   gRK3588TokenSpaceGuid.PcdFdtSupportOverrides
   gRK3588TokenSpaceGuid.PcdFdtOverrideFixup
   gRK3588TokenSpaceGuid.PcdFdtOverrideBasePath

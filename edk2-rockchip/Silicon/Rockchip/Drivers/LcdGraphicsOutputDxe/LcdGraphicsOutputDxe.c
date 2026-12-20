@@ -17,6 +17,7 @@
 #include <Library/MemoryAllocationLib.h>
 #include <Library/DrmModes.h>
 #include <Library/MediaBusFormat.h>
+#include <Library/PcdLib.h>
 
 #include <Guid/GlobalVariable.h>
 
@@ -677,6 +678,11 @@ LcdGraphicsOutputEndOfDxeEventHandler (
   )
 {
   gBS->CloseEvent (Event);
+
+  if (!PcdGetBool (PcdUefiGopEnabled)) {
+    DEBUG ((DEBUG_INFO, "%a: GOP disabled by setup.\n", __func__));
+    return;
+  }
 
   LcdGraphicsOutputInit ();
 }

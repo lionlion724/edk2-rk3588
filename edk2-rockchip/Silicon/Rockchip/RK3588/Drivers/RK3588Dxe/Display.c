@@ -191,6 +191,19 @@ InitializeDisplayVariables (
     ASSERT_EFI_ERROR (Status);
   }
 
+  Size   = sizeof (Var8);
+  Status = !Reset ? gRT->GetVariable (
+                           L"DisplayGopEnabled",
+                           &gRK3588DxeFormSetGuid,
+                           NULL,
+                           &Size,
+                           &Var8
+                           ) : EFI_NOT_FOUND;
+  if (EFI_ERROR (Status)) {
+    Status = PcdSetBoolS (PcdUefiGopEnabled, FixedPcdGetBool (PcdUefiGopEnabledDefault));
+    ASSERT_EFI_ERROR (Status);
+  }
+
   return EFI_SUCCESS;
 }
 
