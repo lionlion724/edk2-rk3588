@@ -466,7 +466,7 @@ FdtFixupVopDevices (
   INT32  Ret;
   INT32  CruPhandle;
 
-  if (!PcdGet8 (PcdFdtForceGop) || !PcdGetBool (PcdUefiGopEnabled)) {
+  if (!PcdGet8 (PcdFdtForceGop)) {
     return;
   }
 

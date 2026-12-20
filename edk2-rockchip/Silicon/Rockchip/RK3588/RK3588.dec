@@ -113,7 +113,6 @@
   gRK3588TokenSpaceGuid.PcdDisplayDuplicateOutputDefault|FALSE|BOOLEAN|0x00010806
   gRK3588TokenSpaceGuid.PcdDisplayRotationDefault|0|UINT16|0x00010807
   gRK3588TokenSpaceGuid.PcdHdmiSignalingModeDefault|0|UINT8|0x00010808
-  gRK3588TokenSpaceGuid.PcdUefiGopEnabledDefault|TRUE|BOOLEAN|0x00010809
 
 [PcdsFixedAtBuild, PcdsPatchableInModule, PcdsDynamic, PcdsDynamicEx]
   gRK3588TokenSpaceGuid.PcdCPULClusterClockPreset|0|UINT32|0x00000001
@@ -187,7 +186,6 @@
   gRK3588TokenSpaceGuid.PcdDisplayDuplicateOutput|FALSE|BOOLEAN|0x00000806
   gRK3588TokenSpaceGuid.PcdDisplayRotation|0|UINT16|0x00000807
   gRK3588TokenSpaceGuid.PcdHdmiSignalingMode|0|UINT8|0x00000808
-  gRK3588TokenSpaceGuid.PcdUefiGopEnabled|TRUE|BOOLEAN|0x00000809
 
 [PcdsDynamicEx]
   gRK3588TokenSpaceGuid.PcdPcieEcamCompliantSegmentsMask|0|UINT32|0x20000001

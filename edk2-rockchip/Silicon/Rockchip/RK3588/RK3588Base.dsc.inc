@@ -313,7 +313,6 @@
   gRK3588TokenSpaceGuid.PcdDisplayDuplicateOutputDefault|FALSE
   gRK3588TokenSpaceGuid.PcdDisplayRotationDefault|0
   gRK3588TokenSpaceGuid.PcdHdmiSignalingModeDefault|$(HDMI_SIGNALING_MODE_AUTO)
-  gRK3588TokenSpaceGuid.PcdUefiGopEnabledDefault|TRUE
 
   #
   # Network support flags and default values
@@ -403,7 +402,6 @@
   gRK3588TokenSpaceGuid.PcdDisplayDuplicateOutput|L"DisplayDuplicateOutput"|gRK3588DxeFormSetGuid|0x0|gRK3588TokenSpaceGuid.PcdDisplayDuplicateOutputDefault
   gRK3588TokenSpaceGuid.PcdDisplayRotation|L"DisplayRotation"|gRK3588DxeFormSetGuid|0x0|gRK3588TokenSpaceGuid.PcdDisplayRotationDefault
   gRK3588TokenSpaceGuid.PcdHdmiSignalingMode|L"HdmiSignalingMode"|gRK3588DxeFormSetGuid|0x0|gRK3588TokenSpaceGuid.PcdHdmiSignalingModeDefault
-  gRK3588TokenSpaceGuid.PcdUefiGopEnabled|L"DisplayGopEnabled"|gRK3588DxeFormSetGuid|0x0|gRK3588TokenSpaceGuid.PcdUefiGopEnabledDefault
 
 ################################################################################
 #

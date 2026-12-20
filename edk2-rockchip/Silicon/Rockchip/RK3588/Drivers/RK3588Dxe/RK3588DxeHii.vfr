@@ -70,11 +70,6 @@ formset
 
     efivarstore UINT8,
       attribute = EFI_VARIABLE_BOOTSERVICE_ACCESS | EFI_VARIABLE_RUNTIME_ACCESS | EFI_VARIABLE_NON_VOLATILE,
-      name  = DisplayGopEnabled,
-      guid  = RK3588DXE_FORMSET_GUID;
-
-    efivarstore UINT8,
-      attribute = EFI_VARIABLE_BOOTSERVICE_ACCESS | EFI_VARIABLE_RUNTIME_ACCESS | EFI_VARIABLE_NON_VOLATILE,
       name  = DisplayDuplicateOutput,
       guid  = RK3588DXE_FORMSET_GUID;
 
@@ -470,17 +465,6 @@ formset
 
         subtitle text = STRING_TOKEN(STR_NULL_STRING);
 
-        oneof varid = DisplayGopEnabled,
-          prompt      = STRING_TOKEN(STR_DISPLAY_GOP_ENABLED_PROMPT),
-          help        = STRING_TOKEN(STR_DISPLAY_GOP_ENABLED_HELP),
-          flags       = NUMERIC_SIZE_1 | INTERACTIVE | RESET_REQUIRED,
-          default     = FixedPcdGetBool (PcdUefiGopEnabledDefault),
-          option text = STRING_TOKEN(STR_DISABLED), value = FALSE, flags = 0;
-          option text = STRING_TOKEN(STR_ENABLED), value = TRUE, flags = 0;
-        endoneof;
-
-        subtitle text = STRING_TOKEN(STR_NULL_STRING);
-
         oneof varid = DisplayForceOutput,
           prompt      = STRING_TOKEN(STR_DISPLAY_FORCE_OUTPUT_PROMPT),
           help        = STRING_TOKEN(STR_DISPLAY_FORCE_OUTPUT_HELP),
@@ -862,7 +846,7 @@ formset
           endif;
           endif;
 
-          suppressif get(FdtCompatMode.Mode) != FDT_COMPAT_MODE_MAINLINE OR get(DisplayGopEnabled) == 0;
+          suppressif get(FdtCompatMode.Mode) != FDT_COMPAT_MODE_MAINLINE;
             oneof varid = FdtForceGop.State,
               prompt      = STRING_TOKEN(STR_FDT_FORCE_GOP_PROMPT),
               help        = STRING_TOKEN(STR_FDT_FORCE_GOP_HELP),

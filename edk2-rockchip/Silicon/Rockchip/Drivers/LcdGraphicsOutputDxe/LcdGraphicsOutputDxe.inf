@@ -37,7 +37,6 @@
   BaseLib
   BaseMemoryLib
   DebugLib
-  PcdLib
   UefiBootServicesTableLib
   UefiDriverEntryPoint
   UefiLib
@@ -61,7 +60,6 @@
   gRK3588TokenSpaceGuid.PcdDisplayForceOutput
   gRK3588TokenSpaceGuid.PcdDisplayDuplicateOutput
   gRK3588TokenSpaceGuid.PcdDisplayRotation
-  gRK3588TokenSpaceGuid.PcdUefiGopEnabled
 
 [Depex]
   gEfiCpuArchProtocolGuid AND
