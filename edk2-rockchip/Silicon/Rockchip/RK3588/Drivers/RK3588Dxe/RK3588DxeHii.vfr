@@ -465,14 +465,16 @@ formset
 
         subtitle text = STRING_TOKEN(STR_NULL_STRING);
 
-        oneof varid = DisplayForceOutput,
-          prompt      = STRING_TOKEN(STR_DISPLAY_FORCE_OUTPUT_PROMPT),
-          help        = STRING_TOKEN(STR_DISPLAY_FORCE_OUTPUT_HELP),
-          flags       = NUMERIC_SIZE_1 | INTERACTIVE | RESET_REQUIRED,
-          default     = FixedPcdGetBool (PcdDisplayForceOutputDefault),
-          option text = STRING_TOKEN(STR_DISABLED), value = FALSE, flags = 0;
-          option text = STRING_TOKEN(STR_ENABLED), value = TRUE, flags = 0;
-        endoneof;
+        suppressif (get(ConfigTableMode.Mode) & CONFIG_TABLE_MODE_ACPI) == 0;
+          oneof varid = DisplayForceOutput,
+            prompt      = STRING_TOKEN(STR_DISPLAY_FORCE_OUTPUT_PROMPT),
+            help        = STRING_TOKEN(STR_DISPLAY_FORCE_OUTPUT_HELP),
+            flags       = NUMERIC_SIZE_1 | INTERACTIVE | RESET_REQUIRED,
+            default     = FixedPcdGetBool (PcdDisplayForceOutputDefault),
+            option text = STRING_TOKEN(STR_DISABLED), value = FALSE, flags = 0;
+            option text = STRING_TOKEN(STR_ENABLED), value = TRUE, flags = 0;
+          endoneof;
+        endif;
 
         subtitle text = STRING_TOKEN(STR_NULL_STRING);
 

@@ -155,7 +155,7 @@ Configuration through the user interface is fairly straightforward and help/navi
 
 * If network boot is not used, it can be disabled: `Device Manager`->`Network Stack Configuration` then uncheck `Network Stack`.
 
-* If you do not need the ability to hot-plug displays or use DisplayPort while in the firmware: `Device Manager`->`Rockchip Platform Configuration`->`Display` and set `Force Output` to `Disabled`. This will skip display initialization when none is connected.
+* In ACPI mode, `Device Manager`->`Rockchip Platform Configuration`->`Display` exposes `Force GOP output`. Disable it to skip display initialization when no display is detected.
 
 * By default, the firmware connects all boot devices regardless of whether they are needed for the current boot. This is done to address potential compatibility issues and generally takes a negligible amount of time, thus it is recommended to not change it. However, it is still possible to do so: `Boot Maintenance Manager`->`Boot Discovery Policy`.
 

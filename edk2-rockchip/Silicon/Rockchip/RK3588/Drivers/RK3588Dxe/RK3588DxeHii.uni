@@ -83,9 +83,8 @@
 #string STR_DISPLAY_CONNECTOR_MIPI0                        #language en-US "DSI 0"
 #string STR_DISPLAY_CONNECTOR_MIPI1                        #language en-US "DSI 1"
 
-#string STR_DISPLAY_FORCE_OUTPUT_PROMPT                    #language en-US "Force Output"
-#string STR_DISPLAY_FORCE_OUTPUT_HELP                      #language en-US "Enable or disable the display output even when none is connected.\n\n"
-                                                                           "If the serial console is used instead, this option can be disabled to allow OSes to prefer it when possible."
+#string STR_DISPLAY_FORCE_OUTPUT_PROMPT                    #language en-US "Force GOP output"
+#string STR_DISPLAY_FORCE_OUTPUT_HELP                      #language en-US "Initialize GOP output even when no connected display is detected. Disable this to initialize GOP only for a detected display."
 
 #string STR_DISPLAY_DUPLICATE_OUTPUT_PROMPT                #language en-US "Duplicate Primary Display"
 #string STR_DISPLAY_DUPLICATE_OUTPUT_HELP                  #language en-US "Enable or disable duplication of the primary display output on other connected displays.\n"
